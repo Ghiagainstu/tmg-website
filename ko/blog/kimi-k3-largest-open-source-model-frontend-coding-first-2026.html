@@ -951,7 +951,7 @@
       
 <article class="article-content reveal">
 <h2>1. 2.8조: 세계 최대 오픈소스 모델의 탄생</h2>
-<p>2026년 7월 16일, WAIC 2026 전야 — 베이징의 Moonshot AI(月之暗面)가 Kimi K3를 발표했다. <strong>2.8조 파라미터</strong>로 세계 최대 오픈소스 모델이 되었으며, 3T급 오픈웨이트 모델로는 최초다.</p>
+<p>2026년 7월 16일, WAIC 2026 전야 ,  베이징의 Moonshot AI(月之暗面)가 Kimi K3를 발표했다. <strong>2.8조 파라미터</strong>로 세계 최대 오픈소스 모델이 되었으며, 3T급 오픈웨이트 모델로는 최초다.</p>
 <div class="article-table"><table><thead>
 <tr><th>지표</th><th>Kimi K3</th></tr></thead><tbody>
 <tr><td>파라미터</td><td><strong>2.8조</strong> (MoE, 896개 전문가 중 16개 활성)</td></tr>
@@ -975,31 +975,31 @@
 <tr><td>종합 지능</td><td>Fable 5 / GPT-5.6 Sol에 근접, 이 두 모델만 상위</td></tr>
 </tbody>
 </table></div>
-<p>GPU 커널 최적화 결과는 특히 주목할 만하다. Kimi K3는 24시간 자율 세션에서 H200 및 대체 GPGPU 하드웨어용 GPU 커널을 작성했으며, 실제 워크로드에서 Triton의 수동 튜닝 스택과 동등하거나 그 이상의 성능을 달성했다. 개발 후기 단계에서는 초기 버전 K3가 Moonshot 자체 커널 최적화 작업의 대부분을 처리했다 — 모델이 모델을 구축한 것이다.</p>
-<p>브랜드 마케터에게 가장 관련성 높은 수치는 프론트엔드 1위 순위다. 웹 UI 코딩 능력이 가장 강력한 오픈소스 모델이 중국산이며, 100만 출력 토큰당 15달러에 이용 가능하다는 것을 의미한다.</p>
+<p>GPU 커널 최적화 결과는 특히 주목할 만하다. Kimi K3는 24시간 자율 세션에서 H200 및 대체 GPGPU 하드웨어용 GPU 커널을 작성했으며, 실제 워크로드에서 Triton의 수동 튜닝 스택과 동등하거나 그 이상의 성능을 달성했다. 개발 후기 단계에서는 초기 버전 K3가 Moonshot 자체 커널 최적화 작업의 대부분을 처리했다 ,  모델이 모델을 구축한 것이다.</p>
+<p>브랜드 마케터에게 가장 관련성 높은 수치는 프론트엔드 1위 순위다. 웹 UI 코딩 능력이 가장 큰 오픈소스 모델이 중국산이며, 100만 출력 토큰당 15달러에 이용 가능하다는 것을 의미한다.</p>
 <h2>3. 아키텍처: KDA + AttnRes + Stable LatentMoE의 삼중 엔진</h2>
 <p>K3의 성능을 뒷받침하는 세 가지 아키텍처 혁신:</p>
 <p><strong>Kimi Delta Attention (KDA)</strong>. 긴 시퀀스에 걸친 정보 흐름을 개선하면서 추론 효율성을 유지하는 하이브리드 선형 어텐션 메커니즘. 장거리 의존성 모델링을 위해 표준 셀프 어텐션을 대체한다.</p>
 <p><strong>Attention Residuals (AttnRes)</strong>. 전통적 잔차 연결을 대체하는 구조적 수정으로, 극단적 규모에서 그래디언트 흐름과 훈련 안정성을 향상시킨다.</p>
-<p><strong>Stable LatentMoE</strong>. 896개 전문가 중 16개를 추론 단계마다 활성화. 정제된 라우팅 및 데이터 레시피와 결합하여, 이 희소성은 K2 아키텍처 대비 2.5배의 스케일링 효율 향상을 제공한다 — 즉, 컴퓨팅 자원의 각 단위가 더 많은 실용적 지능으로 전환된다.</p>
+<p><strong>Stable LatentMoE</strong>. 896개 전문가 중 16개를 추론 단계마다 활성화. 정제된 라우팅 및 데이터 레시피와 결합하여, 이 희소성은 K2 아키텍처 대비 2.5배의 스케일링 효율 향상을 제공한다 ,  즉, 컴퓨팅 자원의 각 단위가 더 많은 실용적 지능으로 전환된다.</p>
 <p>또한 네이티브 비전 이해를 지원하여 소프트웨어 엔지니어링과 시각적 추론을 결합한 작업을 가능하게 한다: 스크린샷 기반 반복을 통한 게임 개발 UI, 프론트엔드 인터페이스, CAD 워크플로 최적화 등.</p>
 <h2>4. 15달러 vs 50달러: 대규모 오픈소스의 경제학</h2>
 <p>Kimi K3의 API 가격은 명확한 전략을 보여준다:</p>
 <div class="article-table"><table><thead>
 <tr><th>모델</th><th>출력 가격 (100만 토큰당)</th><th>오픈웨이트?</th></tr></thead><tbody>
-<tr><td>Kimi K3</td><td><strong>$15</strong></td><td>✅ 7월 27일</td></tr>
-<tr><td>Qwen3.8-Max (프리뷰)</td><td>미발표</td><td>✅ (확정)</td></tr>
-<tr><td>Claude Fable 5</td><td>~$50</td><td>❌</td></tr>
-<tr><td>GPT-5.6 Sol</td><td>~$60</td><td>❌</td></tr>
+<tr><td>Kimi K3</td><td><strong>$15</strong></td><td>7월 27일</td></tr>
+<tr><td>Qwen3.8-Max (프리뷰)</td><td>미발표</td><td>(확정)</td></tr>
+<tr><td>Claude Fable 5</td><td>~$50</td><td></td></tr>
+<tr><td>GPT-5.6 Sol</td><td>~$60</td><td></td></tr>
 </tbody>
 </table></div>
 <p>프론티어 클로즈드소스 모델의 약 <strong>4분의 1에서 3분의 1</strong> 비용으로, Kimi K3와 Qwen3.8은 구조적 전환을 시사한다. 오픈소스 모델은 더 이상 '충분히 좋은' 대안이 아니라 프론티어에서의 가격 대비 성능 경쟁자다.</p>
 <p>시장 반응은 즉각적이었다. 7월 17일, Moonshot의 국내 경쟁사인 Zhipu와 MiniMax의 주가는 홍콩 시장에서 각각 27%와 16% 하락했다.</p>
 <h2>5. 컴퓨팅 파라독스: 200억 달러 가치 평가에도 신규 가입 중단</h2>
-<p>7월 19일 — 출시 3일 후 — Moonshot은 <strong>C엔드 신규 사용자 구독을 일시 중단</strong>하고, 가용한 모든 컴퓨팅 자원을 기존 구독자에게 전환한다고 발표했다.</p>
+<p>7월 19일 ,  출시 3일 후 ,  Moonshot은 <strong>C엔드 신규 사용자 구독을 일시 중단</strong>하고, 가용한 모든 컴퓨팅 자원을 기존 구독자에게 전환한다고 발표했다.</p>
 <p>이것이 극단적 규모에서의 성공의 패러독스다. 200억 달러 이상의 가치 평가, 최근 20억 달러 자금 조달 라운드를 마친 기업이 수요가 아닌 컴퓨팅 공급에 의해 제약되고 있다.</p>
 <p>중단은 Kimi Web, Kimi App, KimiWork에 영향을 미친다. Kimi Code는 재개 시 별도 구독 티어로 분리되어 컴퓨팅 할당을 더 적절히 매칭할 예정이다. Moonshot은 "이미 전속력으로 컴퓨팅 용량을 확장 중"이라고 밝혔다.</p>
-<p>더 넓은 AI 시장에 있어 이것은 신호다. 병목 현상이 모델 품질에서 인프라 처리량으로 전환되고 있다. 모델은 준비되었다 — GPU는 아직이다.</p>
+<p>더 넓은 AI 시장에 있어 이것은 신호다. 병목 현상이 모델 품질에서 인프라 처리량으로 전환되고 있다. 모델은 준비되었다 ,  GPU는 아직이다.</p>
 <h2>6. 브랜드에 대한 의미</h2>
 <p>TMG의 크로스보더 브랜드 마케터에게 세 가지 즉각적 의미가 있다:</p>
 <p><strong>1. 프론티어 품질의 자체 호스팅 배포가 현실화.</strong> 2.8T 오픈소스 모델은 브랜드가 자체 AI 마케팅 스택(콘텐츠 생성, 랜딩 페이지 최적화, A/B 테스트 코드)을 제3자 API에 데이터를 전송하지 않고 실행할 수 있음을 의미한다. 이는 7월 15일 AI 의인화 금지령의 규정 준수 요구사항에 직접 대응한다.</p>
@@ -1009,11 +1009,11 @@
 <h2>핵심 요점</h2>
 <ul>
 <li><strong>Kimi K3: 2.8T 파라미터</strong>, 세계 최대 오픈소스 모델, 최초의 3T급 오픈웨이트</li>
-<li><strong>Frontend Code Arena 세계 1위</strong> — 주요 코딩 벤치마크에서 중국 모델 최초 1위</li>
+<li><strong>Frontend Code Arena 세계 1위</strong> ,  주요 코딩 벤치마크에서 중국 모델 최초 1위</li>
 <li><strong>100만 출력 토큰당 15달러</strong> vs 클로즈드소스 동급 50~60달러</li>
-<li><strong>7월 27일까지 오픈웨이트 공개</strong> — 전체 모델 다운로드 및 자체 배포 가능</li>
-<li><strong>7월 19일 C엔드 신규 구독 중단</strong> — 컴퓨팅 오버플로로 수요가 공급 초과</li>
-<li><strong>Qwen3.8(2.4T) 곧 출시</strong> — 1주일 내 두 개의 오픈소스 프론티어 모델, AI 역사상 최초</li>
+<li><strong>7월 27일까지 오픈웨이트 공개</strong> ,  전체 모델 다운로드 및 자체 배포 가능</li>
+<li><strong>7월 19일 C엔드 신규 구독 중단</strong> ,  컴퓨팅 오버플로로 수요가 공급 초과</li>
+<li><strong>Qwen3.8(2.4T) 곧 출시</strong> ,  1주일 내 두 개의 오픈소스 프론티어 모델, AI 역사상 최초</li>
 </ul>
 </article>
 
@@ -1022,9 +1022,9 @@
         <nav class="toc">
           <div class="toc__title">이 기사에서</div>
           <ul class="toc__list">
-  <li><a href="#section-1" class="toc__link">📌 Section 1 Title</a></li>
-  <li><a href="#section-2" class="toc__link">📌 Section 2 Title</a></li>
-  <li><a href="#section-3" class="toc__link">📌 Section 3 Title</a></li>
+  <li><a href="#section-1" class="toc__link">Section 1 Title</a></li>
+  <li><a href="#section-2" class="toc__link">Section 2 Title</a></li>
+  <li><a href="#section-3" class="toc__link">Section 3 Title</a></li>
 </ul>
         </nav>
         <div class="sidebar-cta">

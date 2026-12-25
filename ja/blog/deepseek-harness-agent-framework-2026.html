@@ -951,12 +951,12 @@
       
 <article class="article-content reveal">
 <h2>1. 発表：Harnessが公開・オープンソース化</h2>
-<p>2026年8月13日夜 — DeepSeekがV4 Proを正式版に昇格させたのと同じ日 — DeepSeekは最初のAgent製品<strong>DeepSeek Harness</strong>（v0.1開発者プレビュー）をリリースし、GitHubでオープンソース化すると同時にNPMレジストリに公開した。</p>
+<p>2026年8月13日夜 、 DeepSeekがV4 Proを正式版に昇格させたのと同じ日 、 DeepSeekは最初のAgent製品<strong>DeepSeek Harness</strong>（v0.1開発者プレビュー）をリリースし、GitHubでオープンソース化すると同時にNPMレジストリに公開した。</p>
 <p>この発表は電撃的な二連撃だった：2時間以内にDeepSeekはV4-Pro-0813正式版リリースとHarness公開ベータの両方を発表した。GitHubリポジトリは30分以内に1万スターを超え、その後3万を超えている。</p>
 <p>DeepSeek Harnessは、西洋市場の主要コーディング・オフィスAgent製品であるOpenAI CodexとAnthropic Claude Codeに対抗するポジションである。DeepSeekの社内公式は正確である：<strong>「Model + Harness = Agent」</strong>。ハーネスとはモデルをエージェントに変換するツールである：コンテキスト、ツール、タスク状態、フィードバック、境界をオーケストレーションし、モデルを要件理解から実環境でのコード納品まで導く。</p>
 <p>チームは崔添翼が率いており、8月2日に世界中でベータテスターを公募した。プロジェクトは「黒いクジラ」というタグラインを使用しており、DeepSeekブランドのクジラロゴへの意図的なオマージュである。</p>
 <h2>2. 「すべてはプラグイン」：Cordisアーキテクチャと四つのモード</h2>
-<p>DeepSeek Harnessの決定的なアーキテクチャ上の選択は<strong>「すべてはプラグイン」（一切皆插件）</strong>である。固定されたツールチェーンを搭載する典型的なコーディングエージェントとは異なり、DSHのすべての能力 — モデル、ツール、スキル、セッション、サンドボックス、ストレージ、ループ、スケジューリング、UI — は自由に置換・再結合できるプラグインで構成されている。</p>
+<p>DeepSeek Harnessの決定的なアーキテクチャ上の選択は<strong>「すべてはプラグイン」（一切皆插件）</strong>である。固定されたツールチェーンを搭載する典型的なコーディングエージェントとは異なり、DSHのすべての能力 、 モデル、ツール、スキル、セッション、サンドボックス、ストレージ、ループ、スケジューリング、UI 、 は自由に置換・再結合できるプラグインで構成されている。</p>
 <p>基盤となるのは<strong>Cordisプラグインシステム</strong>であり、プラグインの読み込み、アンロード、依存関係管理のみを担当するメタフレームワークである。この哲学は北京大学とDeepSeekが共同署名した論文『A Programming Paradigm for Spatiotemporal Composability』に由来する。</p>
 <p>このアーキテクチャは四つのAgentモードとして表現され、それぞれ異なるデフォルトプラグインセットを読み込む：</p>
 <div class="article-table"><table><thead>
@@ -967,31 +967,31 @@
 <tr><td><strong>PTC</strong>（手続き型ツール呼び出し）</td><td>モデルが複数のツール呼び出しを1ループで連鎖させるコードを生成</td></tr>
 </tbody>
 </table></div>
-<p>「すべてはプラグイン」哲学は、DSHが完成品というより<strong>組み立てキット</strong>であることを意味する — 開発者が任意の形に組み立てられるAgentのためのレゴセットである。100以上の組み込みプラグインと成長するコミュニティ貢献基盤と組み合わせることで、このフレームワークはツールではなくプラットフォームになる。</p>
+<p>「すべてはプラグイン」哲学は、DSHが完成品というより<strong>組み立てキット</strong>であることを意味する 、 開発者が任意の形に組み立てられるAgentのためのレゴセットである。100以上の組み込みプラグインと成長するコミュニティ貢献基盤と組み合わせることで、このフレームワークはツールではなくプラットフォームになる。</p>
 <h2>3. 軌跡（Trajectory）：Agent可観測性の新標準</h2>
-<p>DeepSeek HarnessをCodexクラス製品から最も際立たせる機能は<strong>軌跡（Trajectory）</strong>である — モデルが見るすべてを記録する追加専用（append-only）セッションログ：システムプロンプト、思考連鎖、ツール呼び出しと結果、サブAgentスケジューリング、すべてのコンテキスト注入。</p>
+<p>DeepSeek HarnessをCodexクラス製品から最も際立たせる機能は<strong>軌跡（Trajectory）</strong>である 、 モデルが見るすべてを記録する追加専用（append-only）セッションログ：システムプロンプト、思考連鎖、ツール呼び出しと結果、サブAgentスケジューリング、すべてのコンテキスト注入。</p>
 <p>軌跡はイベントレベルで再生でき、開発者はモデルがどこでエラーを起こしたか、各ステップが何トークン消費したか、各サブエージェントが何をしたかを正確に見ることができる。セッションは同じイベントストリームから復元、フォーク、検索、再生できる。</p>
-<p>これはAgent開発の中核問題に対処する：Agentが長く実行され、ツールチェーンが複雑になるにつれて、従来のチャット要約はブラックボックスになる。軌跡はAgentに<strong>モニタリング・再生ウィンドウ</strong>を与える — すべてのAgentにフライトレコーダーを装備するようなものである。</p>
+<p>これはAgent開発の中核問題に対処する：Agentが長く実行され、ツールチェーンが複雑になるにつれて、従来のチャット要約はブラックボックスになる。軌跡はAgentに<strong>モニタリング・再生ウィンドウ</strong>を与える 、 すべてのAgentにフライトレコーダーを装備するようなものである。</p>
 <p>テックメディア（智东西）のハンズオンテストでは、88ページのPDF論文を22分で翻訳し（10のサブエージェントを派遣）、極簡モードでスネークゲームを50秒で生成、1.4秒のファーストトークンレイテンシ、98%のキャッシュヒット率を達成した。</p>
 <h2>4. オープンソースAgentインフラがブランドと開発者に意味するもの</h2>
-<p>TMGのオーディエンス — そしてより広いエコシステム — にとって、DeepSeek Harnessのオープンソースリリースは四つの含意を持つ：</p>
+<p>TMGのオーディエンス 、 そしてより広い環境 、 にとって、DeepSeek Harnessのオープンソースリリースは四つの含意を持つ：</p>
 <p><strong>含意1：Agent実行層が競争の戦場になり、そしてそれはオープンである。</strong></p>
-<p>中国のAI競争はモデル（パラメータ競争）からAgent実行層へ移行した。DeepSeekの「Model + Harness = Agent」公式は垂直スタックを完成させる：モデル（V4 Flash/Pro）＋オープンフレームワーク（Harness）＋エコシステム（NPMプラグイン）。オープンソース戦略は、無料で変更可能な代替を提供することで、クローズドAgentプラットフォーム（OpenAI Codex、Anthropic Claude Code）に直接挑戦する。</p>
+<p>中国のAI競争はモデル（パラメータ競争）からAgent実行層へ移行した。DeepSeekの「Model + Harness = Agent」公式は垂直スタックを完成させる：モデル（V4 Flash/Pro）＋オープンフレームワーク（Harness）＋環境（NPMプラグイン）。オープンソース戦略は、無料で変更可能な代替を提供することで、クローズドAgentプラットフォーム（OpenAI Codex、Anthropic Claude Code）に直接挑戦する。</p>
 <p><strong>含意2：Agent開発コストが急速に低下している。</strong></p>
 <p>オープンでプラグインベースのフレームワークは、ブランドと開発者がプラットフォームロックインなしにカスタムAgentを構築できることを意味する。DeepSeekの低価格モデル（V4 Flashは入力100万トークンあたり1元）と「すべてはプラグイン」アーキテクチャを組み合わせることで、AIエージェント構築の総コストは大幅に低下した。</p>
 <p><strong>含意3：可観測性がブランドグレードの要件になる。</strong></p>
-<p>軌跡型ログ — 追加専用、再生可能、フォーク可能 — はAgent行動透明性の新標準を設定する。顧客向けまたは運用上の役割でAgentを展開するブランドにとって、この可観測性はAI決定の監査、障害のデバッグ、責任あるAI利用の実証（9月1日のAIコンテンツ表示義務と整合）に不可欠である。</p>
+<p>軌跡型ログ 、 追加専用、再生可能、フォーク可能 、 はAgent行動透明性の新標準を設定する。顧客向けまたは運用上の役割でAgentを展開するブランドにとって、この可観測性はAI決定の監査、障害のデバッグ、責任あるAI利用の実証（9月1日のAIコンテンツ表示義務と整合）に重要である。</p>
 <p><strong>含意4：8/17の値上げが無料ランチ時代の終わりを示す。</strong></p>
-<p>DeepSeekは8月17日前後に実施される大幅なAPI価格上昇を事前予告しており、特にキャッシュコストが対象である。同じ週の「Harness + V4 Pro + 値上げ」の連続は、DeepSeekがエコシステムを有料の一貫したプラットフォームに統合していることを示す — DeepSeekベースのAgentを採用するブランドは価格移行を予算化すべきである。</p>
+<p>DeepSeekは8月17日前後に実施される大幅なAPI価格上昇を事前予告しており、特にキャッシュコストが対象である。同じ週の「Harness + V4 Pro + 値上げ」の連続は、DeepSeekが環境を有料の一貫したプラットフォームに統合していることを示す 、 DeepSeekベースのAgentを採用するブランドは価格移行を予算化すべきである。</p>
 <h2>重要ポイント</h2>
 <ul>
-<li><strong>DeepSeek Harness（v0.1）が8月13日に発表・オープンソース化</strong> — DeepSeek初のAgent製品、OpenAI CodexとAnthropic Claude Codeに対抗</li>
-<li><strong>公式</strong>：「Model + Harness = Agent」— ハーネスがモデルを実環境のエージェントに変換</li>
-<li><strong>アーキテクチャ</strong>：「すべてはプラグイン」— Cordisプラグインシステム、4モード（標準/極簡/創造/PTC）、100+プラグイン</li>
-<li><strong>軌跡</strong>：追加専用、再生可能、フォーク可能なセッションログ — Agent可観測性の新標準</li>
+<li><strong>DeepSeek Harness（v0.1）が8月13日に発表・オープンソース化</strong> 、 DeepSeek初のAgent製品、OpenAI CodexとAnthropic Claude Codeに対抗</li>
+<li><strong>公式</strong>：「Model + Harness = Agent」、 ハーネスがモデルを実環境のエージェントに変換</li>
+<li><strong>アーキテクチャ</strong>：「すべてはプラグイン」、 Cordisプラグインシステム、4モード（標準/極簡/創造/PTC）、100+プラグイン</li>
+<li><strong>軌跡</strong>：追加専用、再生可能、フォーク可能なセッションログ 、 Agent可観測性の新標準</li>
 <li><strong>ベンチマーク</strong>：88ページPDF翻訳22分、スネークゲーム50秒、1.4秒ファーストトークン、98%キャッシュヒット</li>
-<li><strong>8/17値上げ事前予告</strong> — 価格移行を予算化すべき</li>
-<li><strong>ブランドへ</strong>：Agent実行層がオープンで安価に；可観測性が新たなコンプライアンスベースライン；DeepSeekエコシステムが有料プラットフォームへ統合</li>
+<li><strong>8/17値上げ事前予告</strong> 、 価格移行を予算化すべき</li>
+<li><strong>ブランドへ</strong>：Agent実行層がオープンで安価に；可観測性が新たなコンプライアンスベースライン；DeepSeek環境が有料プラットフォームへ統合</li>
 </ul>
 </article>
 
@@ -1000,11 +1000,11 @@
         <nav class="toc">
           <div class="toc__title">この記事の内容</div>
           <ul class="toc__list">
-  <li><a href="#s1" class="toc__link">🚀 1. 発表</a></li>
-  <li><a href="#s2" class="toc__link">🧩 2. すべてはプラグイン</a></li>
-  <li><a href="#s3" class="toc__link">📈 3. Trajectory可観測性</a></li>
-  <li><a href="#s4" class="toc__link">💡 4. ブランドへの含意</a></li>
-  <li><a href="#s5" class="toc__link">✅ 重要ポイント</a></li>
+  <li><a href="#s1" class="toc__link">1. 発表</a></li>
+  <li><a href="#s2" class="toc__link">2. すべてはプラグイン</a></li>
+  <li><a href="#s3" class="toc__link">3. Trajectory可観測性</a></li>
+  <li><a href="#s4" class="toc__link">4. ブランドへの含意</a></li>
+  <li><a href="#s5" class="toc__link">重要ポイント</a></li>
 </ul>
         </nav>
         <div class="sidebar-cta">
