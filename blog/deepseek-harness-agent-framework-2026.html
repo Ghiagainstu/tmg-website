@@ -951,12 +951,12 @@
       
 <article class="article-content reveal">
 <h2>1. The Launch: DeepSeek Harness Goes Public and Open Source</h2>
-<p>On the night of August 13, 2026 — the same day DeepSeek promoted V4 Pro to official status — DeepSeek released its first agent product: <strong>DeepSeek Harness</strong> (v0.1 developer preview), simultaneously open-sourced on GitHub and published to the NPM registry.</p>
+<p>On the night of August 13, 2026, the same day DeepSeek promoted V4 Pro to official status, DeepSeek released its first agent product: <strong>DeepSeek Harness</strong> (v0.1 developer preview), simultaneously open-sourced on GitHub and published to the NPM registry.</p>
 <p>The launch was a lightning double-strike: within two hours, DeepSeek announced both the V4-Pro-0813 official release and the Harness public beta. The GitHub repository passed 10,000 stars within half an hour and has since exceeded 30,000.</p>
 <p>DeepSeek Harness positions itself against OpenAI Codex and Anthropic Claude Code — the leading coding/office agent products in the Western market. DeepSeek's internal formulation is precise: <strong>"Model + Harness = Agent."</strong> A harness is the tool that converts a model into an agent: it orchestrates context, tools, task state, feedback, and boundaries, taking the model from understanding requirements to delivering code in real environments.</p>
 <p>The team is led by Cui Tianyi, who publicly recruited beta testers worldwide on August 2. The project uses the tagline of a "black whale" — a deliberate nod to the DeepSeek brand's whale logo.</p>
 <h2>2. 'Everything Is a Plugin': Cordis Architecture and Four Modes</h2>
-<p>DeepSeek Harness's defining architectural choice is <strong>"everything is a plugin"</strong> (一切皆插件). Unlike typical coding agents that ship with fixed toolchains, every capability of DSH — model, tools, skills, sessions, sandbox, storage, loops, scheduling, UI — is composed of plugins that can be freely replaced and recombined.</p>
+<p>DeepSeek Harness's defining architectural choice is <strong>"everything is a plugin"</strong> (一切皆插件). Unlike typical coding agents that ship with fixed toolchains, every capability of DSH, model, tools, skills, sessions, sandbox, storage, loops, scheduling, UI, is composed of plugins that can be freely replaced and recombined.</p>
 <p>The underlying foundation is the <strong>Cordis plugin system</strong>, a meta-framework responsible only for plugin loading, unloading, and dependency management. The philosophy traces to a paper co-authored by Peking University and DeepSeek: <em>"A Programming Paradigm for Spatiotemporal Composability."</em></p>
 <p>This architecture expresses itself in four agent modes, each loading a different default plugin set:</p>
 <div class="article-table"><table><thead>
@@ -974,13 +974,13 @@
 <p>This addresses a core problem in agent development: as agents run longer and toolchains grow more complex, traditional chat summaries become black boxes. Trajectory gives agents a <strong>monitoring and replay window</strong> — comparable to giving every agent a flight recorder.</p>
 <p>In hands-on testing by tech media (Zhidongxī), the framework translated an 88-page PDF paper in 22 minutes (dispatching 10 sub-agents), generated a Snake game in 50 seconds in Minimal mode, with 1.4-second first-token latency and 98% cache hit rate.</p>
 <h2>4. What Open-Source Agent Infrastructure Means for Brands and Developers</h2>
-<p>For TMG's audience — and for the broader ecosystem — DeepSeek Harness's open-source release carries four implications:</p>
+<p>For TMG's audience, and for the broader ecosystem, DeepSeek Harness's open-source release carries four implications:</p>
 <p><strong>Implication 1: The agent execution layer is now a competitive battleground — and it's open.</strong></p>
 <p>China's AI competition has moved from models (the parameter race) to the agent execution layer. DeepSeek's "Model + Harness = Agent" formula completes its vertical stack: models (V4 Flash/Pro) + open framework (Harness) + ecosystem (NPM plugins). The open-source strategy directly challenges closed agent platforms (OpenAI Codex, Anthropic Claude Code) by offering a free, modifiable alternative.</p>
 <p><strong>Implication 2: Agent development costs are falling — fast.</strong></p>
 <p>An open, plugin-based framework means brands and developers can build custom agents without platform lock-in. Combined with DeepSeek's low model pricing (V4 Flash at 1 yuan per million input tokens) and the "everything is a plugin" architecture, the total cost of building an AI agent has dropped substantially.</p>
 <p><strong>Implication 3: Observability becomes a brand-grade requirement.</strong></p>
-<p>Trajectory-style logging — append-only, replayable, forkable — sets a new standard for agent behavior transparency. For brands deploying agents in customer-facing or operational roles, this observability is essential for auditing AI decisions, debugging failures, and demonstrating responsible AI use (aligned with the September 1 AI content labeling mandate).</p>
+<p>Trajectory-style logging, append-only, replayable, forkable, sets a new standard for agent behavior transparency. For brands deploying agents in customer-facing or operational roles, this observability is essential for auditing AI decisions, debugging failures, and demonstrating responsible AI use (aligned with the September 1 AI content labeling mandate).</p>
 <p><strong>Implication 4: The 8/17 price increase signals the end of the free-lunch era.</strong></p>
 <p>DeepSeek has pre-announced a substantial API price increase effective around August 17, particularly for cache costs. The same week's "Harness + V4 Pro + price hike" sequence shows DeepSeek consolidating its ecosystem into a paid, coherent platform — brands adopting DeepSeek-based agents should budget for the pricing transition.</p>
 <h2>Key Takeaways</h2>
