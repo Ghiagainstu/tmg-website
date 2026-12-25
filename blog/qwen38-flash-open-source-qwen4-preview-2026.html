@@ -957,13 +957,13 @@
     <div class="container">
       <!-- REPLACE: Article body below (keep <article> tag) -->
 <article class="article-content reveal">
-<p>On the evening of August 26, 2026, Alibaba's Tongyi Qianwen team released <strong>Qwen3.8-Flash</strong>, an efficiency-focused multimodal MoE model, and simultaneously open-sourced its weights together with <strong>Qwen3.8-Flash-Next</strong> — the architecture that will underpin the next-generation Qwen4 family. The headline numbers are aggressive: training cost roughly one-ninth of Qwen3.7-Plus, API pricing of ¥1 per million input tokens, and a base model that beats the base version of a model three times its size on 8 of 14 benchmarks. For anyone building on Chinese AI — especially agent developers and marketers planning AI-native campaigns — this is the most significant Chinese model release since DeepSeek's V4 wave.</p>
+<p>On the evening of August 26, 2026, Alibaba's Tongyi Qianwen team released <strong>Qwen3.8-Flash</strong>, an efficiency-focused multimodal MoE model, and simultaneously open-sourced its weights together with <strong>Qwen3.8-Flash-Next</strong>; the architecture that will underpin the next-generation Qwen4 family. The headline numbers are aggressive: training cost roughly one-ninth of Qwen3.7-Plus, API pricing of ¥1 per million input tokens, and a base model that beats the base version of a model three times its size on 8 of 14 benchmarks. For anyone building on Chinese AI, especially agent developers and marketers planning AI-native campaigns, this is the most significant Chinese model release since DeepSeek's V4 wave.</p>
 <h2 id="s1">1. What Happened: A Release + an Architecture Preview</h2>
 <p>On August 26, 2026, at approximately 23:00 Beijing time, Alibaba published the weights of <strong>Qwen3.8-Flash</strong> and <strong>Qwen3.8-Flash-Next</strong> on Hugging Face and ModelScope, including FP8 quantized versions.</p>
 <p>Two products in one announcement:</p>
 <ul>
-<li><strong>Qwen3.8-Flash</strong> — the production model. A multimodal MoE with 125B total parameters plus a 51B N-gram embedding table, activating only ~6B parameters per token. Native context of 262,144 tokens, extendable to 1M via YaRN.</li>
-<li><strong>Qwen3.8-Flash-Next</strong> — the architecture preview. Same parameters, but explicitly positioned by Qwen as the "prototype" of the Qwen4 family. The weights are released early so the community can adapt inference frameworks, validate the design in real workloads, and feed findings back before Qwen4 ships.</li>
+<li>Qwen3.8-Flash: the production model. A multimodal MoE with 125B total parameters plus a 51B N-gram embedding table, activating only ~6B parameters per token. Native context of 262,144 tokens, extendable to 1M via YaRN.</li>
+<li>Qwen3.8-Flash-Next: the architecture preview. Same parameters, but explicitly positioned by Qwen as the "prototype" of the Qwen4 family. The weights are released early so the community can adapt inference frameworks, validate the design in real workloads, and feed findings back before Qwen4 ships.</li>
 </ul>
 <p>The API (via Qwen AI platform) is priced at <strong>¥1 per million input tokens and ¥3 per million output tokens</strong>, with the model already embedded in the "standard mode" of Qianwen Office.</p>
 <h2 id="s2">2. The Numbers That Matter: Cost, Price, Benchmarks</h2>
@@ -980,7 +980,7 @@
 </table></div>
 <p>Performance claims from Alibaba's post-training evaluation: CoWorkBench long-horizon professional tasks 73.9 (above DeepSeek V4 Flash); AndroidWorld +22.5 over Opus 4.6; MathVision +25.1; embodied-intelligence ERQA +31.5; winning 8 of 9 comparable benchmarks. These are vendor-reported figures and need third-party verification, but the base-model results (pre-alignment, harder to inflate) are the more credible signal: <strong>Flash-Base outperforms the base version of Qwen3.7-Plus, which has roughly 3x the active parameters.</strong></p>
 <h2 id="s3">3. The Real Story: Four Architecture Innovations Previewing Qwen4</h2>
-<p>Qwen describes Flash-Next as a step-change in "sparsification" — extending sparsity from the FFN layer (classic MoE) to attention, knowledge storage, and residual connections. Four coordinated changes:</p>
+<p>Qwen describes Flash-Next as a step-change in "sparsification"; extending sparsity from the FFN layer (classic MoE) to attention, knowledge storage, and residual connections. Four coordinated changes:</p>
 <div class="article-table"><table><thead>
 <tr><th>Innovation</th><th>What It Does</th><th>Why It Matters</th></tr></thead><tbody>
 <tr><td>GDN + QSA attention</td><td>Gated DeltaNet compresses history; Qwen Sparse Attention adds a lightweight indexer that selects important context at micro-block granularity</td><td>Full attention only runs on selected blocks; at 1M context, up to 7.6x faster prefill and 4.9x faster decode kernels; ~8.6x prefill throughput vs Qwen3.7-Plus at 90% cache hit</td></tr>
@@ -989,7 +989,7 @@
 <tr><td>Muon optimizer</td><td>New optimizer with orthogonalization, Muon/AdamW parameter split, re-fitted scaling law</td><td>Makes the three architectural changes trainable at scale; batch-size warmup removed</td></tr>
 </tbody>
 </table></div>
-<p>The model stack: 48 layers in a 3:1 GDN-to-QSA mix (36 GDN + 12 QSA). The design philosophy mirrors DeepSeek's Engram and Google's SCONE — moving knowledge storage from "compute parameters" toward "lookup memory." If the approach holds, model sizes can keep growing while inference cost stays roughly flat, because most added parameters idle in CPU memory until queried.</p>
+<p>The model stack: 48 layers in a 3:1 GDN-to-QSA mix (36 GDN + 12 QSA). The design philosophy mirrors DeepSeek's Engram and Google's SCONE; moving knowledge storage from "compute parameters" toward "lookup memory." If the approach holds, model sizes can keep growing while inference cost stays roughly flat, because most added parameters idle in CPU memory until queried.</p>
 <h2 id="s4">4. Where Flash Fits in the Qwen3.8 Lineup</h2>
 <div class="article-table"><table><thead>
 <tr><th>Model</th><th>Released</th><th>Profile</th><th>Active params</th><th>Battlefield</th></tr></thead><tbody>
@@ -998,25 +998,25 @@
 <tr><td>Qwen3.8-Flash</td><td>Aug 26</td><td>Efficiency + architecture preview</td><td>125B + 51B table / 6B active</td><td>API price war; high-throughput multimodal agents</td></tr>
 </tbody>
 </table></div>
-<p>Three sizes, three battlefields: Max for brand and quality, 27B for the local community, Flash for API economics and validating the next architecture. Qwen's open-source ecosystem now reports over 3 billion Hugging Face downloads and 300k+ derived models — a moat built by shipping every tier of the stack open.</p>
+<p>Three sizes, three battlefields: Max for brand and quality, 27B for the local community, Flash for API economics and validating the next architecture. Qwen's open-source ecosystem now reports over 3 billion Hugging Face downloads and 300k+ derived models; a moat built by shipping every tier of the stack open.</p>
 <h2 id="s5">5. What This Means for Developers and AI Agents</h2>
-<p>The price signal is the most actionable one. Agent workloads consume dramatically more tokens than single-turn chat — every planning step, tool call, and retry burns context. At ¥1/¥3 per million tokens, developers can afford to:</p>
+<p>The price signal is the most actionable one. Agent workloads consume dramatically more tokens than single-turn chat; every planning step, tool call, and retry burns context. At ¥1/¥3 per million tokens, developers can afford to:</p>
 <ul>
 <li>Let agents reason longer and retry more without watching the bill.</li>
 <li>Remove aggressive context truncation and model-routing compromises.</li>
 <li>Run high-throughput multimodal and long-horizon tasks that were previously cost-prohibitive.</li>
 </ul>
-<p>One deployment caveat: despite "6B active" marketing, the full checkpoint is ~335 GiB before quantization (131 shards). Flash targets cloud inference, multi-GPU workstations, or 128GB+ unified-memory machines — not a single consumer GPU. For single-card local use, the 27B model remains the complementary choice.</p>
+<p>One deployment caveat: despite "6B active" marketing, the full checkpoint is ~335 GiB before quantization (131 shards). Flash targets cloud inference, multi-GPU workstations, or 128GB+ unified-memory machines; not a single consumer GPU. For single-card local use, the 27B model remains the complementary choice.</p>
 <h2 id="s6">6. The "Architecture Canary" Strategy</h2>
-<p>Publishing Qwen4's architecture preview under the Qwen3.8-Flash-Next name is a deliberate risk-management play. A direct "Qwen4" release would carry full brand expectation; labeling it a technical preview gives the team a buffer. Meanwhile the community does the adaptation work — vLLM, SGLang, llama.cpp support, real-world validation — months before the official Qwen4 family ships. Qwen did exactly this with Qwen3-Next (Gated DeltaNet, ultra-sparse MoE, MTP), and the follow-up family adopted the design. Flash-Next is the same playbook, applied more aggressively across four architectural dimensions at once.</p>
+<p>Publishing Qwen4's architecture preview under the Qwen3.8-Flash-Next name is a deliberate risk-management play. A direct "Qwen4" release would carry full brand expectation; labeling it a technical preview gives the team a buffer. Meanwhile the community does the adaptation work, vLLM, SGLang, llama.cpp support, real-world validation, months before the official Qwen4 family ships. Qwen did exactly this with Qwen3-Next (Gated DeltaNet, ultra-sparse MoE, MTP), and the follow-up family adopted the design. Flash-Next is the same playbook, applied more aggressively across four architectural dimensions at once.</p>
 <h2 id="s7">7. What This Means for Marketers and Brands</h2>
-<p>For brands marketing in China — and agencies orchestrating their AI strategy — three implications:</p>
+<p>For brands marketing in China, and agencies orchestrating their AI strategy, three implications:</p>
 <ol>
 <li><strong>The cost of AI agents is collapsing, again.</strong> Every major Chinese lab is now racing to price per million tokens at single-digit yuan. Cheaper inference means AI-native consumer touchpoints (shopping assistants, customer service, content generation) scale faster — and the default assumption that "AI features are expensive" no longer holds for campaign planning.</li>
 <li><strong>Efficiency architectures change where AI runs.</strong> Qwen's direction (sparsity everywhere, lookup memory offloaded to CPU) foreshadows cheaper, faster agentic experiences inside Alibaba's ecosystem — Qianwen Office, Alibaba Cloud, Taobao assistants. Ecosystem-integrated agents (Alibaba vs Tencent vs ByteDance) will keep competing for the same enterprise entry point we covered with Doubao Work and WorkBuddy.</li>
 <li><strong>Benchmarks are moving targets, and so are budgets.</strong> Vendor-reported scores (SWE-bench Pro +9.1 over Opus 4.6, etc.) need independent verification. When you evaluate models for client work, test on the client's own task mix — coding, office workflows, or customer interaction — not on leaderboards.</li>
 </ol>
-<p><strong>Takeaway:</strong> Qwen3.8-Flash is the strongest "cheap + open" statement from a major Chinese lab since DeepSeek. The price collapse expands what brands can automate in China; the architecture preview tells you where the next generation of Chinese AI is heading. Both are reasons to keep monitoring Alibaba's ecosystem as a channel for agent-mediated marketing.</p>
+<p>Takeaway: Qwen3.8-Flash is the strongest "cheap + open" statement from a major Chinese lab since DeepSeek. The price collapse expands what brands can automate in China; the architecture preview tells you where the next generation of Chinese AI is heading. Both are reasons to keep monitoring Alibaba's ecosystem as a channel for agent-mediated marketing.</p>
 <p><em>Sources: 界面新闻 (2026-08-26) https://view.inews.qq.com/a/20260826A0CSTE00 ；机器之心 (2026-08-26) https://view.inews.qq.com/a/20260826A0E0HU00 ；IT时代网 (2026-08-26)；AI中文社区/虎科技 (2026-08-26)；Tenten developer analysis (2026-08-27).</em></p>
 </article>
 

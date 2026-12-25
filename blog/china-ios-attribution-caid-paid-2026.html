@@ -960,7 +960,7 @@
 <article class="article-content reveal">
   <h2 id="s1">1. The Problem: Two-Thirds of iPhone Traffic Has No Deterministic ID</h2>
 <p>When Apple shipped App Tracking Transparency with iOS 14.5, the Identifier for Advertisers stopped being a default. Before ATT, IDFA availability sat above 90% because opting out required a deliberate trip into Settings. ATT inverted the model into explicit opt-in, and industry opt-in rates settled in the <strong>20 to 35 percent</strong> range for consumer apps, lower in gaming and some utility categories.</p>
-<p>The arithmetic matters for anyone running paid media: for roughly <strong>two-thirds of iPhone users, deterministic cross-app attribution simply does not exist</strong>. The user clicked an ad, and there is no identifier that joins that click to what happened next.</p>
+<p>The arithmetic matters for anyone running paid media: for roughly two-thirds of iPhone users, deterministic cross-app attribution simply does not exist. The user clicked an ad, and there is no identifier that joins that click to what happened next.</p>
 <div class="article-table"><table><thead>
 <tr><th>What changed</th><th>Before ATT</th><th>After ATT</th></tr></thead><tbody>
 <tr><td>IDFA availability</td><td>Above 90% by default</td><td>20–35% opt-in, category dependent</td></tr>
@@ -971,8 +971,8 @@
 </table></div>
 <p>Android took a different road. Google Play's referrer API and third-party advertising IDs remain largely intact, so device-level signal is still available on that side for most volume. The asymmetry between iOS and Android measurement is one of the more underappreciated operational realities in mobile marketing.</p>
 <h2 id="s2">2. Two Different Answers: SKAdNetwork Versus Consortium IDs</h2>
-<p>Apple's answer was <strong>SKAdNetwork</strong> — the operating system, not the advertiser, controls attribution and reports it back aggregated, on a delay, with intentional noise. Conversion values are capped at a <strong>6-bit integer (0–63)</strong>, one postback arrives per install, and no user identifier ever leaves the device. You are measuring campaigns, not people.</p>
-<p><strong>China did not take that route.</strong> There is no equivalent of a single operating-system-controlled attribution API in the Chinese market. Instead, two mechanisms emerged, and they coexist:</p>
+<p>Apple's answer was SKAdNetwork — the operating system, not the advertiser, controls attribution and reports it back aggregated, on a delay, with intentional noise. Conversion values are capped at a <strong>6-bit integer (0–63)</strong>, one postback arrives per install, and no user identifier ever leaves the device. You are measuring campaigns, not people.</p>
+<p>China did not take that route. There is no equivalent of a single operating-system-controlled attribution API in the Chinese market. Instead, two mechanisms emerged, and they coexist:</p>
 <div class="article-table"><table><thead>
 <tr><th></th><th>Western default</th><th>China</th></tr></thead><tbody>
 <tr><td>Attribution authority</td><td>Apple's SKAdNetwork, OS-controlled</td><td>Industry consortium and individual platforms</td></tr>
@@ -982,7 +982,7 @@
 <tr><td>Governance</td><td>Apple</td><td>China Advertising Association (CAID); individual platforms (PAID)</td></tr>
 </tbody>
 </table></div>
-<p>The practical consequence is significant. An advertiser running in China can, in principle, receive a <strong>device-level identifier</strong> that joins a click to a downstream conversion — the thing that ATT removed in Western markets. That is only possible because the identifier is derived from device parameters rather than issued by Apple.</p>
+<p>The practical consequence is significant. An advertiser running in China can, in principle, receive a device-level identifier that joins a click to a downstream conversion — the thing that ATT removed in Western markets. That is only possible because the identifier is derived from device parameters rather than issued by Apple.</p>
 <h2 id="s3">3. CAID: The Industry-Consortium Identifier</h2>
 <p>CAID is the Chinese advertising industry's collective answer, produced under the China Advertising Association. The rationale is stated plainly in Baidu's own developer documentation: <strong>IDFA began being restricted from iOS 14, and no other device information could replace it — so device information is used to generate CAID as a substitute for IDFA in attribution.</strong></p>
 <p>Its structure is worth understanding because it appears in the raw data you receive:</p>
@@ -1001,7 +1001,7 @@
 <p>The guidance issued alongside it is a window-management instruction: during the upgrade period, <strong>prefer the new version (<code>20260506</code>) and keep the old version (<code>20250325</code>) as a fallback</strong> so the transition is smooth. Older generations such as <code>20230330</code> also appear in payloads as further fallbacks.</p>
 <p>For an advertiser or an MMP, the operational implication is concrete. If your conversion callback pipeline only accepts one CAID version, you have a single point of failure during every annual switch. The correct design accepts a ranked list and resolves against the versions the platform currently supports.</p>
 <h2 id="s5">5. PAID: Baidu's Own Construction</h2>
-<p>Alongside the consortium identifier, Baidu maintains a separate device identifier of its own: <strong>PAID</strong>. It has existed at Baidu since <strong>2023</strong>, and it also appears on ByteDance's ad platforms — so it is a platform-level technique, not a Baidu-only one.</p>
+<p>Alongside the consortium identifier, Baidu maintains a separate device identifier of its own: PAID. It has existed at Baidu since <strong>2023</strong>, and it also appears on ByteDance's ad platforms — so it is a platform-level technique, not a Baidu-only one.</p>
 <p>PAID is built from three parameters, each of which the media platform and the advertiser can both obtain without handling personal data:</p>
 <div class="article-table"><table><thead>
 <tr><th>Input</th><th>Note</th></tr></thead><tbody>
@@ -1011,7 +1011,7 @@
 </tbody>
 </table></div>
 <p>Each is <strong>MD5-hashed into a 32-character lowercase string</strong>, and the three are then joined with hyphens. The result is a parameter <strong>over 90 characters long</strong>, which Baidu passes to the advertiser for attribution monitoring and conversion callback.</p>
-<p>Two practical notes. First, the name is a false friend: <strong>PAID here does not mean "paid"</strong>, and "PAID attribution" is not paid attribution. The expansion is not officially published; plausible readings are Private Advertising ID or Private Anonymization ID. Second, <strong>PAID attribution currently requires a separate application to Baidu</strong> before it can be used — it is not on by default.</p>
+<p>Two practical notes. First, the name is a false friend: PAID here does not mean "paid", and "PAID attribution" is not paid attribution. The expansion is not officially published; plausible readings are Private Advertising ID or Private Anonymization ID. Second, PAID attribution currently requires a separate application to Baidu before it can be used — it is not on by default.</p>
 <p>There is a useful piece of corroboration available to anyone auditing this. Baidu's own advertising SDK privacy disclosure lists, among the device information it collects, the device restart information, the device system update time and the device system creation time. Those are the three PAID inputs, disclosed in public-facing privacy documentation. An advertiser does not have to take the construction on faith.</p>
 <h2 id="s6">6. What Baidu Actually Sends You</h2>
 <p>Baidu's conversion callback documentation defines the parameters available on the return path. The device identifiers are the ones that matter for attribution:</p>
@@ -1026,22 +1026,22 @@
 </tbody>
 </table></div>
 <p>Two of these deserve separate attention.</p>
-<p><strong>CAID arrives as a list, not a value.</strong> As shown in section 3, the payload carries several candidates distinguished by version and vendor. A pipeline that reads <code>caid</code> as a single string will fail on it.</p>
+<p>CAID arrives as a list, not a value. As shown in section 3, the payload carries several candidates distinguished by version and vendor. A pipeline that reads <code>caid</code> as a single string will fail on it.</p>
 <p><strong><code>attribution_eshow_score</code> is a media recommendation, not a metric.</strong> Baidu issues this field automatically on impression-attributed conversion callbacks. A value of <strong>0 means the media side does not recommend returning that impression-attributed traffic; a value of 1 means it does.</strong> Treating it as an instruction rather than a diagnostic is the difference between a clean callback pipeline and one that feeds impression-attributed noise into optimisation.</p>
 <p>Baidu also supports an extensive set of optional vertical parameters alongside the identifiers — for example book title, reading chapter count, and short-drama theatre identifiers — which indicates how much downstream context the platform is willing to carry on the callback.</p>
 <h2 id="s7">7. The Signature and the Callback</h2>
-<p>Convincing a platform to accept your callbacks requires proving the callback is yours. Baidu's documentation specifies the signing method: take the substituted callback URL <strong>excluding the final signature parameter</strong>, append your <code>akey</code>, and MD5 the result.</p>
+<p>Convincing a platform to accept your callbacks requires proving the callback is yours. Baidu's documentation specifies the signing method: take the substituted callback URL excluding the final signature parameter, append your <code>akey</code>, and MD5 the result.</p>
 <p>The mechanics are simple; the failure modes are not. Three that recur:</p>
 <ol>
-<li><strong>Signing the wrong string.</strong> The signature must be computed over the URL after macro substitution but before the signature parameter is appended. Signing the templated URL, or the URL including a placeholder signature, produces a mismatch that looks like an authorisation failure.</li>
-<li><strong>Macro substitution order.</strong> If a substituted value itself contains characters that alter the URL structure, the signed string and the transmitted string diverge.</li>
+<li>Signing the wrong string. The signature must be computed over the URL after macro substitution but before the signature parameter is appended. Signing the templated URL, or the URL including a placeholder signature, produces a mismatch that looks like an authorisation failure.</li>
+<li>Macro substitution order. If a substituted value itself contains characters that alter the URL structure, the signed string and the transmitted string diverge.</li>
 <li><strong>Reading <code>caid</code> as a scalar</strong> rather than a ranked list, as noted above.</li>
 </ol>
 <h2 id="s8">8. What This Means for International Brands</h2>
-<p>The strategic point is that <strong>China's iOS measurement problem was solved in a way that does not resemble the Western solution</strong>, and that has three consequences for planning.</p>
-<p><strong>Your iOS conversion data in China can be better than in your home market.</strong> Because CAID and PAID are device-derived rather than platform-issued, a correctly configured pipeline can receive device-level attribution signal for iOS traffic that would be unattributable under SKAdNetwork alone. Whether you actually receive it depends entirely on your callback configuration.</p>
-<p><strong>The identifiers are not interchangeable across platforms.</strong> CAID is consortium-governed with a version schedule; PAID is platform-built and requires separate application. A brand assuming a single "China iOS ID" exists will mis-specify the integration.</p>
-<p><strong>The annual CAID version switch is a recurring operational event.</strong> It happens on a published schedule, and the correct handling — accept a ranked list, prefer the newest supported version, keep the prior version as fallback — needs to be in the pipeline, not in someone's calendar reminder.</p>
+<p>The strategic point is that China's iOS measurement problem was solved in a way that does not resemble the Western solution, and that has three consequences for planning.</p>
+<p>Your iOS conversion data in China can be better than in your home market. Because CAID and PAID are device-derived rather than platform-issued, a correctly configured pipeline can receive device-level attribution signal for iOS traffic that would be unattributable under SKAdNetwork alone. Whether you actually receive it depends entirely on your callback configuration.</p>
+<p>The identifiers are not interchangeable across platforms. CAID is consortium-governed with a version schedule; PAID is platform-built and requires separate application. A brand assuming a single "China iOS ID" exists will mis-specify the integration.</p>
+<p>The annual CAID version switch is a recurring operational event. It happens on a published schedule, and the correct handling — accept a ranked list, prefer the newest supported version, keep the prior version as fallback — needs to be in the pipeline, not in someone's calendar reminder.</p>
 <h2 id="s9">9. Common Failure Modes</h2>
 <div class="article-table"><table><thead>
 <tr><th>Symptom</th><th>Likely cause</th></tr></thead><tbody>
@@ -1069,17 +1069,17 @@
 <h2 id="s11">11. Key Takeaways</h2>
 <ul>
 <li><strong>ATT reduced IDFA availability to an estimated 20–35 percent opt-in</strong>, leaving roughly two-thirds of iPhone traffic without a deterministic cross-app identifier.</li>
-<li><strong>Apple's answer was SKAdNetwork</strong> — aggregated, delayed, one 6-bit conversion value (0–63) per install, no user-level data.</li>
-<li><strong>China did not adopt SKAdNetwork.</strong> It built device-derived identifiers instead: <strong>CAID</strong>, produced under the China Advertising Association, and <strong>PAID</strong>, built by individual platforms including Baidu and ByteDance.</li>
-<li><strong>Baidu's documentation states the rationale directly:</strong> IDFA became restricted from iOS 14 and no other device information could replace it, so device information is used to generate CAID as a substitute for IDFA in attribution.</li>
+<li>Apple's answer was SKAdNetwork — aggregated, delayed, one 6-bit conversion value (0–63) per install, no user-level data.</li>
+<li>China did not adopt SKAdNetwork. It built device-derived identifiers instead: CAID, produced under the China Advertising Association, and PAID, built by individual platforms including Baidu and ByteDance.</li>
+<li>Baidu's documentation states the rationale directly: IDFA became restricted from iOS 14 and no other device information could replace it, so device information is used to generate CAID as a substitute for IDFA in attribution.</li>
 <li><strong>The 2026 CAID algorithm update</strong> was scheduled for a central server upgrade starting <strong>22 June 2026</strong>, with the formal switch completed <strong>30 June 2026</strong>. Guidance during the transition: prefer version <code>20260506</code>, keep <code>20250325</code> as a fallback.</li>
-<li><strong>PAID is built from three non-private device timestamps</strong> — system initialisation time, system update time and system boot time — each MD5-hashed to 32 lowercase characters and joined with hyphens into a parameter over 90 characters long.</li>
-<li><strong>PAID does not mean "paid."</strong> The expansion is not officially published. <strong>PAID attribution requires a separate application to Baidu</strong> and is not enabled by default.</li>
-<li><strong>The PAID inputs are visible in Baidu's own SDK privacy disclosure</strong>, which lists device restart information, system update time and system creation time among the device information it collects.</li>
+<li>PAID is built from three non-private device timestamps — system initialisation time, system update time and system boot time — each MD5-hashed to 32 lowercase characters and joined with hyphens into a parameter over 90 characters long.</li>
+<li>PAID does not mean "paid." The expansion is not officially published. PAID attribution requires a separate application to Baidu and is not enabled by default.</li>
+<li>The PAID inputs are visible in Baidu's own SDK privacy disclosure, which lists device restart information, system update time and system creation time among the device information it collects.</li>
 <li><strong>Baidu's callback returns <code>caid</code> as a ranked list</strong> carrying <code>version</code> and <code>vendor</code>, alongside <code>idfa</code>, <code>imei</code>, <code>oaid</code> and <code>android_id</code>, plus <strong><code>attribution_eshow_score</code></strong> — where 0 means the media side does not recommend returning that impression-attributed traffic and 1 means it does.</li>
-<li><strong>Callback signatures are computed</strong> over the substituted URL excluding the signature parameter, with <code>akey</code> appended, then MD5.</li>
-<li><strong>The operational risk is not the mechanism but the maintenance:</strong> a pipeline that reads <code>caid</code> as a scalar, or pins a single algorithm version, fails silently at each annual switch.</li>
-<li><strong>This article is a technical documentation summary for information purposes and is not legal or compliance advice.</strong> Identifier requirements and platform rules change; confirm current specifications with the platform and your MMP before changing production pipelines.</li>
+<li>Callback signatures are computed over the substituted URL excluding the signature parameter, with <code>akey</code> appended, then MD5.</li>
+<li>The operational risk is not the mechanism but the maintenance: a pipeline that reads <code>caid</code> as a scalar, or pins a single algorithm version, fails silently at each annual switch.</li>
+<li>This article is a technical documentation summary for information purposes and is not legal or compliance advice. Identifier requirements and platform rules change; confirm current specifications with the platform and your MMP before changing production pipelines.</li>
 </ul>
 <h2 id="s12">Sources</h2>
 <ul>
